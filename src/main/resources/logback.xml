@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+<!--#1:Console Appender-->
+<!--#type ctrl+shift+t and then find ConsoleAppender class and copy package name.-->
+<appender name="ConsoleAppender" class="ch.qos.logback.core.ConsoleAppender">
+   <encoder>
+      <pattern>
+         <!--#in which pattern we want to show the logs on console-->
+         %d{MM. HH.mm.ss.SSS} [%t] [%level] [%logger{36}]-%msg%n
+      </pattern>
+    </encoder>
+</appender>
+
+
+<!--#2:RollingFile Appender-->
+<appender name="RollingFileAppender" class="ch.qos.logback.core.rolling.RollingFileAppender">
+   <file>app.log</file>
+   <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+      <pattern>
+         <!--#in which pattern we want to show the logs on console-->
+         %d{MM. HH.mm.ss.SSS} [%t] [%level] [%logger{36}]-%msg%n
+      </pattern>
+    </encoder>
+    
+    <!--#2.1 Policy-->
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+    <FileNamePattern>app-%d{MM. HH.mm.ss.SSS}.log</FileNamePattern>
+      <maxHistory>10</maxHistory>
+      <totalSizeCap>10KB</totalSizeCap>
+    </rollingPolicy>    
+</appender>
+
+
+
+
+<!--#3:Packages-->
+<!--#userdefine package-->
+<logger name="com.example.logger" level="info" additivity="false">
+  <appender-ref ref="ConsoleAppender"/>
+  <appender-ref ref="RollingFileAppender"/>
+</logger>
+
+<!--#predefine package-->
+<logger name="org.springframework.boot" level="info" additivity="false">
+  <appender-ref ref="ConsoleAppender"/>
+  <appender-ref ref="RollingFileAppender"/>
+</logger>
+
+
+<!--#4 Root-->
+<root level="info">
+   <appender-ref ref="ConsoleAppender"/>
+</root>
+
+
+
+</configuration>
